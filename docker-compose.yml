@@ -1,0 +1,23 @@
+name: ${COMPOSE_PROJECT_NAME}
+
+services:
+  app:
+    image: node:22-bookworm
+    user: "${LOCAL_UID}:${LOCAL_GID}"    
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: tail -f /dev/null
+    ports:
+      - "${APP_PORT}:3000"
+    environment:
+      VIRTUAL_HOST: ${LOCAL_DOMAIN}
+      VIRTUAL_PORT: 3000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"      
+    networks:
+      - nginxproxy
+
+networks:
+  nginxproxy:
+    external: true
